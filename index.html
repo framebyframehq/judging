@@ -161,9 +161,9 @@
   .photo {
     width: 28mm;
     height: 35mm;
-    object-fit: contain;
+    object-fit: cover;
     object-position: center center;
-    background: #06070A;
+    background: #050809;
     border-radius: 12px;
     border: 2px solid var(--accent);
     box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
@@ -679,7 +679,7 @@
     }
 
     .hero {
-      background: #080A0F;
+      background: #050809;
       flex-direction: column;
       align-items: stretch;
       padding: 0;
@@ -698,19 +698,36 @@
       max-height: 390px;
       position: relative;
       overflow: hidden;
+      background: #050809;
+    }
+
+    .photo-wrap::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background: linear-gradient(
+        to right,
+        #050809 0%,
+        rgba(5, 8, 9, 0) 20%,
+        rgba(5, 8, 9, 0) 80%,
+        #050809 100%
+      );
+      pointer-events: none;
     }
 
     .photo-wrap::after {
       content: "";
       position: absolute;
       inset: 0;
+      z-index: 1;
       background: linear-gradient(
         to bottom,
-        rgba(8, 10, 15, 0.14) 0%,
-        rgba(8, 10, 15, 0) 30%,
-        rgba(8, 10, 15, 0.52) 68%,
-        rgba(8, 10, 15, 0.94) 90%,
-        #080A0F 100%
+        rgba(5, 8, 9, 0.08) 0%,
+        rgba(5, 8, 9, 0) 28%,
+        rgba(5, 8, 9, 0.50) 68%,
+        rgba(5, 8, 9, 0.94) 90%,
+        #050809 100%
       );
       pointer-events: none;
     }
@@ -720,7 +737,7 @@
       height: 100%;
       object-fit: contain;
       object-position: center top;
-      background: #06070A;
+      background: #050809;
       border: none;
       border-radius: 0;
       box-shadow: none;
