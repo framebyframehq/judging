@@ -1381,9 +1381,9 @@
   @media screen and (prefers-reduced-motion: no-preference) {
     html.js-motion [data-hero-stagger] {
       opacity: 0;
-      transform: translateY(10px);
-      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(14px);
+      transition: opacity 650ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 650ms cubic-bezier(0.22, 1, 0.36, 1);
       transition-delay: var(--hero-delay, 0ms);
       will-change: opacity, transform;
     }
@@ -1395,17 +1395,17 @@
 
     html.js-motion [data-reveal] {
       opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(22px);
+      transition: opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 720ms cubic-bezier(0.22, 1, 0.36, 1);
       will-change: opacity, transform;
     }
 
     html.js-motion [data-reveal-child] {
       opacity: 0;
-      transform: translateY(12px);
-      transition: opacity 460ms cubic-bezier(0.16, 1, 0.3, 1),
-                  transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+      transform: translateY(16px);
+      transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
       transition-delay: var(--stagger, 0ms);
       will-change: opacity, transform;
     }
@@ -1445,13 +1445,13 @@
     <header class="hero">
       <div class="hero-accent-corner"></div>
       <div class="hero-inner">
-        <div class="photo-wrap" data-hero-stagger style="--hero-delay: 100ms">
+        <div class="photo-wrap" data-hero-stagger style="--hero-delay: 180ms">
           <img class="photo" src="headshot.jpg" alt="Mateusz Zaborski">
         </div>
         <div class="hero-info">
           <div class="eyebrow" data-hero-stagger style="--hero-delay: 0ms">West Coast Swing • Judging Resume</div>
-          <h1 class="name" data-hero-stagger style="--hero-delay: 70ms">MATEUSZ ZABORSKI</h1>
-          <div class="roles" data-hero-stagger style="--hero-delay: 140ms">
+          <h1 class="name" data-hero-stagger style="--hero-delay: 110ms">MATEUSZ ZABORSKI</h1>
+          <div class="roles" data-hero-stagger style="--hero-delay: 260ms">
             <span class="role-item role-primary">WSDC Advanced Leader (24 pts)</span> <span class="dot">•</span> <span class="role-item">Instructor</span> <span class="dot">•</span> <span class="role-item">Judge</span> <span class="dot">•</span> <span class="role-item">Dance Tech Builder</span>
           </div>
           <div class="meta-grid">
@@ -1468,7 +1468,7 @@
               <span class="meta-item"><span class="meta-label">Instagram:</span><a href="https://www.instagram.com/zaborski.mateusz/">@zaborski.mateusz</a></span>
             </div>
           </div>
-          <div class="mobile-meta" data-hero-stagger style="--hero-delay: 200ms">
+          <div class="mobile-meta" data-hero-stagger style="--hero-delay: 340ms">
             <div class="mobile-loc">Kraków, Poland · Polish (Native), English (Fluent)</div>
             <div class="mobile-pills">
               <a class="contact-pill" href="mailto:mpzaborski@gmail.com">Email</a>
@@ -1542,7 +1542,7 @@
                 <td class="td-loc">Sanxenxo, Spain</td>
                 <td class="td-muted">TBD</td>
               </tr>
-              <tr data-reveal-child style="--stagger: 60ms">
+              <tr data-reveal-child style="--stagger: 100ms">
                 <td class="td-date">Oct 2026</td>
                 <td class="td-event">Norwegian Open WCS</td>
                 <td class="td-loc">Hamar, Norway</td>
@@ -1550,7 +1550,7 @@
               </tr>
             </tbody>
           </table>
-          <p class="ongoing-note" data-reveal-child style="--stagger: 120ms">
+          <p class="ongoing-note" data-reveal-child style="--stagger: 200ms">
             <strong>Ongoing practice:</strong> Regular shadow judging and scoring calibration using digital evaluation tools I build myself.
           </p>
         </section>
@@ -1590,14 +1590,14 @@
                 <td class="td-muted">Advanced J&amp;J</td>
                 <td class="col-right"><span class="pill pill-neutral">4th Place</span></td>
               </tr>
-              <tr data-reveal-child style="--stagger: 60ms">
+              <tr data-reveal-child style="--stagger: 100ms">
                 <td class="td-date">Oct 2026</td>
                 <td class="td-event">Norwegian Open WCS</td>
                 <td class="td-loc">Hamar, Norway</td>
                 <td class="td-muted">Advanced J&amp;J</td>
                 <td class="col-right"><span class="pill pill-accent">2nd Place</span></td>
               </tr>
-              <tr data-reveal-child style="--stagger: 120ms">
+              <tr data-reveal-child style="--stagger: 200ms">
                 <td class="td-date">Aug 2026</td>
                 <td class="td-event">Westie Joy</td>
                 <td class="td-loc">Bucharest, Romania</td>
@@ -1616,8 +1616,8 @@
           </div>
           <ul class="clean-list">
             <li data-reveal-child style="--stagger: 0ms"><strong>Swing Spot Dance Studio (Kraków, Poland):</strong> Weekly classes, workshops, and private coaching, focused on breaking down movement mechanics into clear fundamentals using visual analogies.</li>
-            <li data-reveal-child style="--stagger: 60ms"><strong>Dance Background (11 Years WCS):</strong> Competing as a Leader in WCS; earlier ballroom classes and exploration of other partner dances — mostly Zouk and Lindy Hop, along with Bachata and Kizomba.</li>
-            <li data-reveal-child style="--stagger: 120ms"><strong>Dance Tech &amp; Side Projects:</strong> Software engineer building tools for the WCS community — including apps for video analysis, rhythm &amp; musicality practice, and custom scoring/calibration for shadow judging.</li>
+            <li data-reveal-child style="--stagger: 100ms"><strong>Dance Background (11 Years WCS):</strong> Competing as a Leader in WCS; earlier ballroom classes and exploration of other partner dances — mostly Zouk and Lindy Hop, along with Bachata and Kizomba.</li>
+            <li data-reveal-child style="--stagger: 200ms"><strong>Dance Tech &amp; Side Projects:</strong> Software engineer building tools for the WCS community — including apps for video analysis, rhythm &amp; musicality practice, and custom scoring/calibration for shadow judging.</li>
           </ul>
         </section>
 
@@ -1659,7 +1659,7 @@
       function animateCounter(el, delayMs) {
         var target = parseFloat(el.getAttribute('data-count-target'));
         var suffix = el.getAttribute('data-count-suffix') || '';
-        var duration = 820;
+        var duration = 1500;
         el.textContent = '0' + suffix;
 
         function begin() {
@@ -1667,7 +1667,7 @@
           function step(now) {
             var elapsed = now - start;
             var p = Math.min(elapsed / duration, 1);
-            var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+            var eased = 1 - Math.pow(1 - p, 3);
             var val = Math.round(target * eased);
             el.textContent = (p === 1 ? target : val) + suffix;
             if (p < 1) {
@@ -1688,7 +1688,7 @@
         if (countersStarted) return;
         countersStarted = true;
         counterEls.forEach(function (el, idx) {
-          animateCounter(el, idx * 60);
+          animateCounter(el, 220 + idx * 120);
         });
       }
 
@@ -1725,7 +1725,7 @@
             }
           });
         },
-        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+        { threshold: 0.18, rootMargin: '0px 0px -75px 0px' }
       );
 
       revealEls.forEach(function (el) {
@@ -1743,28 +1743,23 @@
               }
             });
           },
-          { threshold: 0.15 }
+          { threshold: 0.35, rootMargin: '0px 0px -40px 0px' }
         );
         counterObserver.observe(strip);
       }
 
-      // Safety net: ensure bottom/visible elements never stay stuck at opacity: 0
+      // Safety net: ensure bottom elements never stay stuck at opacity: 0
       function checkVisibilityFallback() {
         var vh = window.innerHeight || document.documentElement.clientHeight;
-        var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 32;
+        var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 24;
+        if (!nearBottom) return;
         revealEls.forEach(function (el) {
           if (el.classList.contains('is-revealed')) return;
-          var rect = el.getBoundingClientRect();
-          if (nearBottom || rect.top <= vh - 10) {
-            el.classList.add('is-revealed');
-            revealObserver.unobserve(el);
-          }
+          el.classList.add('is-revealed');
+          revealObserver.unobserve(el);
         });
         if (!countersStarted && strip) {
-          var sRect = strip.getBoundingClientRect();
-          if (nearBottom || sRect.top <= vh - 10) {
-            startCounters();
-          }
+          startCounters();
         }
       }
 
