@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mateusz Zaborski — West Coast Swing Judging CV</title>
+<meta name="description" content="Mateusz Zaborski — WSDC Advanced Leader, Instructor, Judge &amp; Dance Tech Builder based in Kraków, Poland.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hero-bg: #0F172A;
+    --hero-bg-2: #17233B;
+    --accent: #2563EB;
+    --accent-soft: #EFF6FF;
+    --accent-border: #BFDBFE;
+    --accent-text: #1D4ED8;
+    --accent-glow: rgba(37, 99, 235, 0.22);
+    --text: #18181B;
+    --muted: #52525B;
+    --subtle: #71717A;
+    --border: #E4E4E7;
+    --border-strong: #D4D4D8;
+    --surface: #F8FAFC;
+    --neutral-pill-bg: #F4F4F5;
+    --neutral-pill-text: #3F3F46;
+    --neutral-pill-border: #E4E4E7;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 0;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    color: var(--text);
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    font-size: 9.2pt;
+    line-height: 1.48;
+    -webkit-font-smoothing: antialiased;
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+
+  /* ---------- SCREEN PREVIEW ---------- */
+  @media screen {
+    html, body {
+      background: #E2E8F0;
+      min-height: 100vh;
+    }
+
+    body {
+      padding: 18px 12px 32px;
+    }
+
+    .page {
+      margin: 0 auto;
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.16);
+      border-radius: 4px;
+    }
+
+    .download-btn {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: #0F172A;
+      color: #FFFFFF;
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-decoration: none;
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1.5px solid #2563EB;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .download-btn:hover {
+      background: #2563EB;
+      transform: translateY(-1px);
+      box-shadow: 0 12px 28px rgba(37, 99, 235, 0.35);
+    }
+
+    .download-btn svg {
+      width: 14px;
+      height: 14px;
+      flex: 0 0 auto;
+    }
+  }
+
+  /* ---------- PRINT / PDF ---------- */
+  @media print {
+    html, body {
+      width: 210mm;
+      height: 297mm;
+      margin: 0;
+      padding: 0;
+      background: #FFFFFF;
+    }
+
+    .page {
+      margin: 0;
+      box-shadow: none;
+      border-radius: 0;
+    }
+
+    .download-btn {
+      display: none !important;
+    }
+  }
+
+  .page {
+    width: 210mm;
+    height: 297mm;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    background: #FFFFFF;
+  }
+
+  /* ---------- DARK HERO HEADER ---------- */
+  .hero {
+    background: linear-gradient(125deg, var(--hero-bg) 0%, var(--hero-bg-2) 100%);
+    padding: 9.5mm 16mm 8.5mm 16mm;
+    border-bottom: 3.5px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 7mm;
+    position: relative;
+  }
+
+  .hero-accent-corner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 72mm;
+    height: 100%;
+    background: radial-gradient(circle at 90% 15%, var(--accent-glow) 0%, rgba(0, 0, 0, 0) 68%);
+    pointer-events: none;
+  }
+
+  .photo-wrap {
+    flex: 0 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .photo {
+    width: 28mm;
+    height: 35mm;
+    object-fit: cover;
+    object-position: center top;
+    border-radius: 12px;
+    border: 2px solid var(--accent);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    display: block;
+  }
+
+  .hero-info {
+    flex: 1 1 auto;
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  .eyebrow {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7.4pt;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.6mm;
+  }
+
+  .name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 25pt;
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.015em;
+    color: #FFFFFF;
+    margin-bottom: 2.2mm;
+  }
+
+  .roles {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9.5pt;
+    font-weight: 500;
+    color: #F4F4F5;
+    margin-bottom: 3.4mm;
+    letter-spacing: 0.005em;
+  }
+
+  .roles .dot {
+    color: var(--accent);
+    margin: 0 5px;
+    font-weight: 700;
+  }
+
+  .meta-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.9mm;
+    padding-top: 3.4mm;
+    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    font-size: 8.4pt;
+    color: #CBD5E1;
+  }
+
+  .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 4.5mm;
+  }
+
+  .meta-item {
+    white-space: nowrap;
+  }
+
+  .meta-label {
+    color: #94A3B8;
+    font-weight: 500;
+    margin-right: 3px;
+  }
+
+  .meta-val {
+    color: #F8FAFC;
+    font-weight: 500;
+  }
+
+  .meta-sep {
+    color: rgba(255, 255, 255, 0.25);
+    user-select: none;
+  }
+
+  .hero a {
+    color: #FFFFFF;
+    font-weight: 600;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 2.5px;
+    text-decoration-thickness: 1.25px;
+  }
+
+  /* ---------- MAIN BODY ---------- */
+  .body {
+    flex: 1 1 auto;
+    display: flex;
+    flex-direction: column;
+    padding: 6.5mm 16mm 7mm 16mm;
+  }
+
+  /* Key Metrics Strip */
+  .stats-strip {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3mm 2mm;
+    margin-bottom: 5.5mm;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 0 3mm;
+    position: relative;
+  }
+
+  .stat + .stat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 12%;
+    height: 76%;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 16.5pt;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--accent-text);
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 7.2pt;
+    font-weight: 500;
+    color: var(--subtle);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 1mm;
+  }
+
+  /* Sections */
+  .section {
+    margin-bottom: 5mm;
+  }
+
+  .section:last-of-type {
+    margin-bottom: 0;
+  }
+
+  .section-head {
+    display: flex;
+    align-items: center;
+    gap: 2.6mm;
+    padding-bottom: 1.5mm;
+    margin-bottom: 2.6mm;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .section-bar {
+    width: 3px;
+    height: 11pt;
+    border-radius: 2px;
+    background: var(--accent);
+    flex: 0 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 9.8pt;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--accent-text);
+    line-height: 1;
+  }
+
+  .profile-text {
+    font-size: 9.2pt;
+    line-height: 1.56;
+    color: var(--text);
+    max-width: 100%;
+  }
+
+  /* Borderless 100%-width Hairline Tables */
+  table.clean {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    border: none;
+  }
+
+  table.clean thead th {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7.1pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--subtle);
+    text-align: left;
+    padding: 0 6px 2.1mm 0;
+    border: none;
+    border-bottom: 1px solid var(--border-strong);
+  }
+
+  table.clean thead th.col-right {
+    text-align: right;
+    padding-right: 0;
+  }
+
+  table.clean tbody td {
+    font-size: 8.85pt;
+    color: var(--text);
+    padding: 2.1mm 6px 2.1mm 0;
+    border: none;
+    border-bottom: 1px solid #ECECF0;
+    vertical-align: middle;
+  }
+
+  table.clean tbody tr:last-child td {
+    border-bottom: 1px solid var(--border);
+  }
+
+  table.clean tbody td.col-right {
+    text-align: right;
+    padding-right: 0;
+  }
+
+  .td-date {
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+    font-weight: 500;
+  }
+
+  .td-event {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .td-loc {
+    color: var(--muted);
+  }
+
+  .td-muted {
+    color: var(--muted);
+  }
+
+  /* Column widths */
+  .w-j-date { width: 22%; }
+  .w-j-event { width: 27%; }
+  .w-j-loc { width: 21%; }
+  .w-j-div { width: 30%; }
+
+  .w-c-date { width: 14%; }
+  .w-c-event { width: 28%; }
+  .w-c-loc { width: 23%; }
+  .w-c-div { width: 19%; }
+  .w-c-res { width: 16%; }
+
+  /* Pill Badges */
+  .pill {
+    display: inline-block;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7.4pt;
+    font-weight: 700;
+    line-height: 1;
+    padding: 3.5px 8px;
+    border-radius: 999px;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+    vertical-align: middle;
+  }
+
+  .pill-accent {
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--accent-border);
+  }
+
+  .pill-neutral {
+    background: var(--neutral-pill-bg);
+    color: var(--neutral-pill-text);
+    border: 1px solid var(--neutral-pill-border);
+  }
+
+  .pill-upcoming {
+    background: #F4F4F5;
+    color: #52525B;
+    border: 1px solid #E4E4E7;
+    font-size: 6.3pt;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 2px 5.5px;
+    margin-left: 4px;
+    position: relative;
+    top: -0.5px;
+  }
+
+  .ongoing-note {
+    margin-top: 2.8mm;
+    font-size: 8.3pt;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.45;
+  }
+
+  .ongoing-note strong {
+    font-weight: 600;
+    color: var(--text);
+    font-style: italic;
+  }
+
+  /* Bullet Lists */
+  .clean-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2mm;
+  }
+
+  .clean-list li {
+    position: relative;
+    padding-left: 4.5mm;
+    font-size: 8.8pt;
+    line-height: 1.46;
+    color: var(--text);
+  }
+
+  .clean-list li::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 2.15mm;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+
+  .clean-list li strong {
+    font-weight: 600;
+    color: var(--text);
+  }
+
+  .edu-date {
+    color: var(--muted);
+    font-style: italic;
+    margin-left: 2px;
+  }
+
+  .tech-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    color: var(--text);
+  }
+
+  /* Footer */
+  .footer {
+    margin-top: auto;
+    padding-top: 2.8mm;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 3mm;
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 7.7pt;
+    color: var(--subtle);
+    letter-spacing: 0.03em;
+  }
+
+  .footer .f-dot {
+    color: var(--accent);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Floating Download PDF button (hidden automatically when printing / exporting PDF) -->
+  <a class="download-btn" href="cv.pdf" download="Mateusz_Zaborski_WCS_Judging_CV.pdf">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+      <polyline points="7 10 12 15 17 10"/>
+      <line x1="12" y1="15" x2="12" y2="3"/>
+    </svg>
+    Download PDF
+  </a>
+
+  <div class="page">
+
+    <!-- HEADER: photo, name, role line & contact links -->
+    <header class="hero">
+      <div class="hero-accent-corner"></div>
+      <div class="photo-wrap">
+        <img class="photo" src="headshot.jpg" alt="Mateusz Zaborski">
+      </div>
+      <div class="hero-info">
+        <div class="eyebrow">West Coast Swing • Judging Resume</div>
+        <h1 class="name">MATEUSZ ZABORSKI</h1>
+        <div class="roles">
+          WSDC Advanced Leader (24 pts)<span class="dot">•</span>Instructor<span class="dot">•</span>Judge<span class="dot">•</span>Dance Tech Builder
+        </div>
+        <div class="meta-grid">
+          <div class="meta-row">
+            <span class="meta-item"><span class="meta-label">Location:</span><span class="meta-val">Kraków, Poland</span></span>
+            <span class="meta-sep">|</span>
+            <span class="meta-item"><span class="meta-label">Languages:</span><span class="meta-val">Polish (Native), English (Fluent)</span></span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-item"><span class="meta-label">Email:</span><a href="mailto:mpzaborski@gmail.com">mpzaborski@gmail.com</a></span>
+            <span class="meta-sep">|</span>
+            <span class="meta-item"><span class="meta-label">WSDC:</span><a href="https://worldsdc.com/registry/?wsdc=17659">#17659</a></span>
+            <span class="meta-sep">|</span>
+            <span class="meta-item"><span class="meta-label">Instagram:</span><a href="https://www.instagram.com/zaborski.mateusz/">@zaborski.mateusz</a></span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN BODY -->
+    <main class="body">
+
+      <!-- KEY METRICS: update numbers here as points/finals grow -->
+      <div class="stats-strip">
+        <div class="stat">
+          <div class="stat-value">24</div>
+          <div class="stat-label">WSDC Advanced Pts</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">12</div>
+          <div class="stat-label">Adv Finals (2025–26)</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">75</div>
+          <div class="stat-label">Career WSDC Pts</div>
+        </div>
+        <div class="stat">
+          <div class="stat-value">11 yrs</div>
+          <div class="stat-label">West Coast Swing</div>
+        </div>
+      </div>
+
+      <!-- PROFILE -->
+      <section class="section">
+        <div class="section-head">
+          <span class="section-bar"></span>
+          <h2 class="section-title">Profile</h2>
+        </div>
+        <p class="profile-text">
+          Kraków-based West Coast Swing dancer (since 2015), instructor (since 2025), and competition judge — and a software engineer by day. Actively competing in WSDC Advanced across Europe, teaching weekly classes, workshops, and privates, and building custom digital tools for dance training and judging.
+        </p>
+      </section>
+
+      <!-- JUDGING EXPERIENCE: add new rows at the top of <tbody> (newest first) -->
+      <section class="section">
+        <div class="section-head">
+          <span class="section-bar"></span>
+          <h2 class="section-title">Judging Experience</h2>
+        </div>
+        <table class="clean">
+          <thead>
+            <tr>
+              <th class="w-j-date">Date</th>
+              <th class="w-j-event">Event</th>
+              <th class="w-j-loc">Location</th>
+              <th class="w-j-div">Divisions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-date">Feb 2027 <span class="pill pill-upcoming">upcoming</span></td>
+              <td class="td-event">Arousa Westie Fest</td>
+              <td class="td-loc">Sanxenxo, Spain</td>
+              <td class="td-muted">TBD</td>
+            </tr>
+            <tr>
+              <td class="td-date">Oct 2026</td>
+              <td class="td-event">Norwegian Open WCS</td>
+              <td class="td-loc">Hamar, Norway</td>
+              <td>Newcomer J&amp;J (Prelims &amp; Finals)</td>
+            </tr>
+          </tbody>
+        </table>
+        <p class="ongoing-note">
+          <strong>Ongoing practice:</strong> Regular shadow judging and scoring calibration using digital evaluation tools I build myself for fun.
+        </p>
+      </section>
+
+      <!-- JUDGING EDUCATION -->
+      <section class="section">
+        <div class="section-head">
+          <span class="section-bar"></span>
+          <h2 class="section-title">Judging Education</h2>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Judge Training with Irina Puzanova</strong> <span class="edu-date">(December 2026)</span></li>
+        </ul>
+      </section>
+
+      <!-- COMPETITIVE HIGHLIGHTS: use pill-accent for podiums, pill-neutral for other finals -->
+      <section class="section">
+        <div class="section-head">
+          <span class="section-bar"></span>
+          <h2 class="section-title">Recent Competitive Highlights — WSDC Jack &amp; Jill</h2>
+        </div>
+        <table class="clean">
+          <thead>
+            <tr>
+              <th class="w-c-date">Date</th>
+              <th class="w-c-event">Event</th>
+              <th class="w-c-loc">Location</th>
+              <th class="w-c-div">Division</th>
+              <th class="w-c-res col-right">Result</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="td-date">Dec 2026</td>
+              <td class="td-event">Santa Swing</td>
+              <td class="td-loc">Kraków, Poland</td>
+              <td class="td-muted">Advanced J&amp;J</td>
+              <td class="col-right"><span class="pill pill-neutral">4th Place</span></td>
+            </tr>
+            <tr>
+              <td class="td-date">Oct 2026</td>
+              <td class="td-event">Norwegian Open WCS</td>
+              <td class="td-loc">Hamar, Norway</td>
+              <td class="td-muted">Advanced J&amp;J</td>
+              <td class="col-right"><span class="pill pill-accent">2nd Place</span></td>
+            </tr>
+            <tr>
+              <td class="td-date">Aug 2026</td>
+              <td class="td-event">Westie Joy</td>
+              <td class="td-loc">Bucharest, Romania</td>
+              <td class="td-muted">Advanced J&amp;J</td>
+              <td class="col-right"><span class="pill pill-accent">2nd Place</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- TEACHING, DANCE & TECH -->
+      <section class="section">
+        <div class="section-head">
+          <span class="section-bar"></span>
+          <h2 class="section-title">Teaching, Dance &amp; Tech Background</h2>
+        </div>
+        <ul class="clean-list">
+          <li><strong>Swing Spot Dance Studio (Kraków, Poland):</strong> Weekly classes, workshops, and private coaching, focused on breaking down movement mechanics into clear fundamentals using visual analogies.</li>
+          <li><strong>Dance Background (11 Years WCS):</strong> Competing as a Leader in WCS; prior training in Ballroom dance, plus cross-training in Lindy Hop, Brazilian Zouk, Bachata, and Kizomba.</li>
+          <li><strong>Dance Tech &amp; Side Projects:</strong> Software engineer building tools for the WCS community — including <span class="tech-name">VidJog</span> (video analysis), <span class="tech-name">MeterLab</span> (rhythm &amp; musicality practice), and custom scoring/calibration apps for shadow judging.</li>
+        </ul>
+      </section>
+
+      <!-- FOOTER: update month/year when publishing revisions -->
+      <footer class="footer">
+        <span>Mateusz Zaborski</span>
+        <span class="f-dot">•</span>
+        <span>WSDC #17659</span>
+        <span class="f-dot">•</span>
+        <span>West Coast Swing Judging CV</span>
+        <span class="f-dot">•</span>
+        <span>January 2027</span>
+      </footer>
+
+    </main>
+  </div>
+</body>
+</html>
