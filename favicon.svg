@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- framebyframe 01H, simplified for 16 px: no viewfinder brackets, heavier shapes. -->
+  <rect width="64" height="64" rx="14" fill="#2563EB"/>
+  <g fill="#fff"><circle cx="12" cy="14" r="8"/><circle cx="52" cy="14" r="8"/></g>
+  <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M13 29Q14 45 26 55M51 29Q50 45 38 55" stroke-width="11"/>
+    <path d="M16 33Q32 49 48 33" stroke-width="6"/>
+  </g>
+</svg>

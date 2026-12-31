@@ -27,12 +27,14 @@ Nad projektem pracują na zmianę dwaj agenci. Traktuj pracę drugiego jak prac�
 
 ## Pliki
 - `index.html` — jedyne źródło treści, stylów i animacji (bez bibliotek). Akcent: Vivid Cobalt `#2563EB`.
+- `logo.svg` — znak framebyframe (01H Stretch): `currentColor` + `--logo-accent`. Ta sama geometria jest w `<symbol id="fbf-mark">` w `index.html`, więc zmieniaj oba. Na stronie tylko przy eyebrow i w stopce; nazwisko zostaje głównym punktem.
+- `favicon.svg`, `favicon.ico` — uproszczony znak bez narożników, czytelny w 16 px.
 - `headshot-cutout.webp` — zdjęcie w hero i PDF: 1200×1500 (4:5), przezroczyste tło.
 - `headshot.jpg` — poprzednia wersja tego samego kadru z tłem, obecnie nieużywana.
 - `cv.pdf` — A4 generowane z `index.html` przez `python render.py`. Nie edytuj ręcznie.
 - `render.py` — render PDF (Playwright + Chrome/Edge) i kontrola: 1 strona, brak overflow, linki, wartości liczników.
 - `tools/prep-portrait.py` — usuwanie tła z portretów (autor: Gemini).
-- Tylko lokalnie, poza git: `NOTES.local.md`, `tools/raw/`, `tools/out/`, wszystkie `*.png`. Folder `logo-concepts/` jest na razie nieśledzony, bo logo nie jest wybrane.
+- Tylko lokalnie, poza git: `NOTES.local.md`, `tools/raw/`, `tools/out/`, wszystkie `*.png`. Folder `logo-concepts/` (szkice) zostaje nieśledzony.
 
 ## Układ i ograniczenia
 - Trzy niezależne widoki: PDF/print (1 strona A4), mobile (`max-width: 640px`), desktop (`min-width: 768px`). Zmiana jednego nie może zepsuć pozostałych.

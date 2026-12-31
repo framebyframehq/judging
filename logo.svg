@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="27 27 202 202" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <title>framebyframe</title>
+  <!-- framebyframe 01H "Stretch". Colour: currentColor for frame and leader, --logo-accent for follower and connection. -->
+  <g stroke="currentColor" fill="currentColor">
+    <path d="M38 118V56Q38 38 56 38H118M218 138V200Q218 218 200 218H138" fill="none" stroke-width="22"/>
+    <circle cx="88" cy="90" r="15" stroke="none"/>
+    <path d="M80 118C74 150 90 178 118 192C106 166 104 144 106 122Z" stroke-width="7"/>
+  </g>
+  <g style="color:var(--logo-accent,#2563EB)" stroke="currentColor" fill="currentColor">
+    <circle cx="168" cy="90" r="15" stroke="none"/>
+    <path d="M176 118C182 150 166 178 138 192C150 166 152 144 150 122Z" stroke-width="7"/>
+    <path d="M98 126Q128 162 158 126" fill="none" stroke-width="11"/>
+  </g>
+</svg>

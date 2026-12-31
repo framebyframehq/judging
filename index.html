@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Mateusz Zaborski — West Coast Swing Profile</title>
 <meta name="description" content="Mateusz Zaborski — WSDC Advanced Leader, Instructor, Judge &amp; Dance Tech Builder based in Kraków, Poland.">
+<link rel="icon" href="favicon.ico" sizes="16x16 32x32 48x48">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;1,400&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -553,6 +555,25 @@
     font-size: 7.7pt;
     color: var(--subtle);
     letter-spacing: 0.03em;
+  }
+
+  .fbf-mark {
+    flex: 0 0 auto;
+    width: 2em;
+    height: 2em;
+    margin: -0.5em 0;
+  }
+
+  .eyebrow .fbf-mark {
+    color: #FFFFFF;
+    --logo-accent: #3B82F6;
+    margin-right: 0.7em;
+    vertical-align: middle;
+  }
+
+  .footer .fbf-mark {
+    color: #334155;
+    --logo-accent: var(--accent);
   }
 
   .footer .f-dot {
@@ -1387,6 +1408,22 @@
 </head>
 <body>
 
+  <!-- framebyframe mark (same geometry as logo.svg), used once in the eyebrow and once in the footer -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="fbf-mark" viewBox="27 27 202 202" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g stroke="currentColor" fill="currentColor">
+        <path d="M38 118V56Q38 38 56 38H118M218 138V200Q218 218 200 218H138" fill="none" stroke-width="22"/>
+        <circle cx="88" cy="90" r="15" stroke="none"/>
+        <path d="M80 118C74 150 90 178 118 192C106 166 104 144 106 122Z" stroke-width="7"/>
+      </g>
+      <g style="color:var(--logo-accent,#2563EB)" stroke="currentColor" fill="currentColor">
+        <circle cx="168" cy="90" r="15" stroke="none"/>
+        <path d="M176 118C182 150 166 178 138 192C150 166 152 144 150 122Z" stroke-width="7"/>
+        <path d="M98 126Q128 162 158 126" fill="none" stroke-width="11"/>
+      </g>
+    </symbol>
+  </svg>
+
   <!-- Floating Download PDF button (hidden automatically when printing / exporting PDF) -->
   <a class="download-btn" href="cv.pdf" download="Mateusz_Zaborski_WCS_Judging_CV.pdf">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1407,7 +1444,7 @@
           <img class="photo" src="headshot-cutout.webp" alt="Mateusz Zaborski">
         </div>
         <div class="hero-info">
-          <div class="eyebrow" data-hero-stagger style="--hero-delay: 0ms">West Coast Swing • Profile</div>
+          <div class="eyebrow" data-hero-stagger style="--hero-delay: 0ms"><svg class="fbf-mark" aria-hidden="true"><use href="#fbf-mark"/></svg>West Coast Swing • Profile</div>
           <h1 class="name" data-hero-stagger style="--hero-delay: 110ms">MATEUSZ ZABORSKI</h1>
           <div class="roles" data-hero-stagger style="--hero-delay: 260ms">
             <span class="role-item role-primary">WSDC Advanced Leader (24 pts)</span> <span class="dot">•</span> <span class="role-item">Instructor</span> <span class="dot">•</span> <span class="role-item">Judge</span> <span class="dot">•</span> <span class="role-item">Dance Tech Builder</span>
@@ -1602,6 +1639,7 @@
 
       <!-- FOOTER: update month/year when publishing revisions -->
       <footer class="footer" data-reveal>
+        <svg class="fbf-mark" aria-hidden="true"><use href="#fbf-mark"/></svg>
         <span>Mateusz Zaborski</span>
         <span class="f-dot">•</span>
         <span>2027</span>
