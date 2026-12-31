@@ -3,8 +3,9 @@
 Taneczna strona i portfolio Mateusza Zaborskiego (West Coast Swing). Dziś jest to 1-stronicowe CV sędziowskie, robocza marka to **framebyframe** (rama w tańcu + analiza klatka po klatce).
 
 - **Folder lokalny:** `framebyframe-webpage` (wcześniej `wcs-cv`). To jedyna kopia robocza, nie twórz drugiej.
-- **Repo:** `mpzaborski/wcs-cv` (publiczne, nazwa bez zmian), gałąź `main`, GitHub Pages: https://mpzaborski.github.io/wcs-cv/
-- Zmiana nazwy repo zmieniłaby adres strony i linki do PDF. Rób to tylko na wyraźną prośbę Mateusza.
+- **Repo:** `framebyframehq/judging` (publiczne, wcześniej `mpzaborski/wcs-cv`), gałąź `main`, GitHub Pages: https://framebyframehq.github.io/judging/
+- **Hub:** `framebyframehq/framebyframehq.github.io` (lokalnie `projects/framebyframe-hub`), https://framebyframehq.github.io/ linkuje do `/judging/`.
+- Ścieżki w HTML są względne. Pełne adresy są tylko w tagach `canonical` i `og:*`. Zmiana nazwy repo zmieniłaby adres strony i linki do PDF, rób to tylko na wyraźną prośbę Mateusza.
 
 ## Praca na zmianę: Gemini (Antigravity) i Claude
 
@@ -31,6 +32,7 @@ Nad projektem pracują na zmianę dwaj agenci. Traktuj pracę drugiego jak prac�
 - `favicon.svg`, `favicon.ico` — uproszczony znak bez narożników, czytelny w 16 px.
 - `headshot-cutout.webp` — zdjęcie w hero i PDF: 1200×1500 (4:5), przezroczyste tło.
 - `headshot.jpg` — poprzednia wersja tego samego kadru z tłem, obecnie nieużywana.
+- `og-image.jpg` — podgląd linku (1200×630), zrzut hero. Odśwież po większej zmianie hero.
 - `cv.pdf` — A4 generowane z `index.html` przez `python render.py`. Nie edytuj ręcznie.
 - `render.py` — render PDF (Playwright + Chrome/Edge) i kontrola: 1 strona, brak overflow, linki, wartości liczników.
 - `tools/prep-portrait.py` — usuwanie tła z portretów (autor: Gemini).

@@ -2,8 +2,8 @@
 
 Public single-page A4 judging CV published via GitHub Pages:
 
-- **Live HTML:** https://mpzaborski.github.io/wcs-cv/
-- **Direct PDF:** https://mpzaborski.github.io/wcs-cv/cv.pdf
+- **Live HTML:** https://framebyframehq.github.io/judging/
+- **Direct PDF:** https://framebyframehq.github.io/judging/cv.pdf
 
 ## Jak edytować ręcznie
 
@@ -28,5 +28,6 @@ Możesz kliknąć `index.html` bezpośrednio na GitHubie i użyć ikony ołówka
 ## Pliki w repo
 - `index.html` — jedyne źródło prawdy (layout, style, treść, przycisk *Download PDF* ukryty przy druku).
 - `headshot-cutout.webp` — zdjęcie profilowe bez tła (1200×1500 px, 4:5).
+- `og-image.jpg` — podgląd linku (1200×630, zrzut hero).
 - `cv.pdf` — wygenerowany 1-stronicowy PDF A4 z klikalnymi linkami.
 - `render.py` — skrypt generujący i weryfikujący `cv.pdf` (sprawdza liczbę stron, brak overflow i obecność linków).
