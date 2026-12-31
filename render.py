@@ -62,9 +62,22 @@ def main() -> None:
                 viewport={"width": 794, "height": 1123}, device_scale_factor=2
             )
             page = context.new_page()
+            page.emulate_media(media="print", reduced_motion="reduce")
             page.goto(HTML_PATH.resolve().as_uri(), wait_until="networkidle")
             page.evaluate("() => document.fonts.ready")
-            page.emulate_media(media="print")
+
+            stat_texts = page.evaluate(
+                "() => [...document.querySelectorAll('.stat-value')].map(el => el.textContent.trim())"
+            )
+            hidden_els = page.evaluate(
+                """() => [...document.querySelectorAll('[data-reveal], [data-reveal-child], [data-hero-stagger]')]
+                    .filter(el => getComputedStyle(el).opacity !== '1')
+                    .map(el => el.className || el.tagName)"""
+            )
+            if stat_texts != ["24", "12", "11 yrs"]:
+                raise RuntimeError(f"Unexpected PDF stat values: {stat_texts}")
+            if hidden_els:
+                raise RuntimeError(f"Hidden elements detected in print mode: {hidden_els}")
 
             loaded_fonts = page.evaluate(
                 """() => [...document.fonts]

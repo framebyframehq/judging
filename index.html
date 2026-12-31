@@ -120,6 +120,18 @@
     .download-btn {
       display: none !important;
     }
+
+    *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+    }
+
+    [data-reveal],
+    [data-reveal-child],
+    [data-hero-stagger] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
   }
 
   .page {
@@ -300,6 +312,7 @@
     line-height: 1.1;
     color: var(--accent-text);
     letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
   }
 
   .stat-label {
@@ -1363,7 +1376,56 @@
       font-size: 13px;
     }
   }
+
+  /* ---------- PROGRESSIVE SCREEN MOTION (disabled on print & reduced-motion) ---------- */
+  @media screen and (prefers-reduced-motion: no-preference) {
+    html.js-motion [data-hero-stagger] {
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 420ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 420ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--hero-delay, 0ms);
+      will-change: opacity, transform;
+    }
+
+    html.js-motion.js-ready [data-hero-stagger] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    html.js-motion [data-reveal] {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 500ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 500ms cubic-bezier(0.16, 1, 0.3, 1);
+      will-change: opacity, transform;
+    }
+
+    html.js-motion [data-reveal-child] {
+      opacity: 0;
+      transform: translateY(12px);
+      transition: opacity 460ms cubic-bezier(0.16, 1, 0.3, 1),
+                  transform 460ms cubic-bezier(0.16, 1, 0.3, 1);
+      transition-delay: var(--stagger, 0ms);
+      will-change: opacity, transform;
+    }
+
+    html.js-motion [data-reveal].is-revealed,
+    html.js-motion [data-reveal].is-revealed [data-reveal-child] {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
 </style>
+<script>
+  (function () {
+    var isPrint = window.matchMedia && window.matchMedia('print').matches;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!isPrint && !reduced && 'IntersectionObserver' in window) {
+      document.documentElement.classList.add('js-motion');
+    }
+  })();
+</script>
 </head>
 <body>
 
@@ -1383,13 +1445,13 @@
     <header class="hero">
       <div class="hero-accent-corner"></div>
       <div class="hero-inner">
-        <div class="photo-wrap">
+        <div class="photo-wrap" data-hero-stagger style="--hero-delay: 100ms">
           <img class="photo" src="headshot.jpg" alt="Mateusz Zaborski">
         </div>
         <div class="hero-info">
-          <div class="eyebrow">West Coast Swing • Judging Resume</div>
-          <h1 class="name">MATEUSZ ZABORSKI</h1>
-          <div class="roles">
+          <div class="eyebrow" data-hero-stagger style="--hero-delay: 0ms">West Coast Swing • Judging Resume</div>
+          <h1 class="name" data-hero-stagger style="--hero-delay: 70ms">MATEUSZ ZABORSKI</h1>
+          <div class="roles" data-hero-stagger style="--hero-delay: 140ms">
             <span class="role-item role-primary">WSDC Advanced Leader (24 pts)</span> <span class="dot">•</span> <span class="role-item">Instructor</span> <span class="dot">•</span> <span class="role-item">Judge</span> <span class="dot">•</span> <span class="role-item">Dance Tech Builder</span>
           </div>
           <div class="meta-grid">
@@ -1406,7 +1468,7 @@
               <span class="meta-item"><span class="meta-label">Instagram:</span><a href="https://www.instagram.com/zaborski.mateusz/">@zaborski.mateusz</a></span>
             </div>
           </div>
-          <div class="mobile-meta">
+          <div class="mobile-meta" data-hero-stagger style="--hero-delay: 200ms">
             <div class="mobile-loc">Kraków, Poland · Polish (Native), English (Fluent)</div>
             <div class="mobile-pills">
               <a class="contact-pill" href="mailto:mpzaborski@gmail.com">Email</a>
@@ -1430,17 +1492,17 @@
     <main class="body">
 
       <!-- KEY METRICS: update numbers here as points/finals grow -->
-      <div class="stats-strip">
+      <div class="stats-strip" data-reveal>
         <div class="stat">
-          <div class="stat-value">24</div>
+          <div class="stat-value" data-count-target="24">24</div>
           <div class="stat-label">WSDC Advanced Pts</div>
         </div>
         <div class="stat">
-          <div class="stat-value">12</div>
+          <div class="stat-value" data-count-target="12">12</div>
           <div class="stat-label">Adv Finals <span style="white-space:nowrap">(2025–26)</span></div>
         </div>
         <div class="stat">
-          <div class="stat-value">11 yrs</div>
+          <div class="stat-value" data-count-target="11" data-count-suffix=" yrs">11 yrs</div>
           <div class="stat-label">West Coast Swing</div>
         </div>
       </div>
@@ -1448,7 +1510,7 @@
       <div class="content-grid">
 
         <!-- PROFILE -->
-        <section class="section sec-profile">
+        <section class="section sec-profile" data-reveal>
           <div class="section-head">
             <span class="section-bar"></span>
             <h2 class="section-title">Profile</h2>
@@ -1459,7 +1521,7 @@
         </section>
 
         <!-- JUDGING EXPERIENCE: add new rows at the top of <tbody> (newest first) -->
-        <section class="section sec-judging">
+        <section class="section sec-judging" data-reveal>
           <div class="section-head">
             <span class="section-bar"></span>
             <h2 class="section-title">Judging Experience</h2>
@@ -1474,13 +1536,13 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr data-reveal-child style="--stagger: 0ms">
                 <td class="td-date">Feb 2027 <span class="pill pill-upcoming">upcoming</span></td>
                 <td class="td-event">Arousa Westie Fest</td>
                 <td class="td-loc">Sanxenxo, Spain</td>
                 <td class="td-muted">TBD</td>
               </tr>
-              <tr>
+              <tr data-reveal-child style="--stagger: 60ms">
                 <td class="td-date">Oct 2026</td>
                 <td class="td-event">Norwegian Open WCS</td>
                 <td class="td-loc">Hamar, Norway</td>
@@ -1488,24 +1550,24 @@
               </tr>
             </tbody>
           </table>
-          <p class="ongoing-note">
+          <p class="ongoing-note" data-reveal-child style="--stagger: 120ms">
             <strong>Ongoing practice:</strong> Regular shadow judging and scoring calibration using digital evaluation tools I build myself.
           </p>
         </section>
 
         <!-- JUDGING EDUCATION -->
-        <section class="section sec-education">
+        <section class="section sec-education" data-reveal>
           <div class="section-head">
             <span class="section-bar"></span>
             <h2 class="section-title">Judging Education</h2>
           </div>
           <ul class="clean-list">
-            <li><strong>Judge Training with Irina Puzanova</strong> <span class="edu-date">(December 2026)</span></li>
+            <li data-reveal-child style="--stagger: 0ms"><strong>Judge Training with Irina Puzanova</strong> <span class="edu-date">(December 2026)</span></li>
           </ul>
         </section>
 
         <!-- COMPETITIVE HIGHLIGHTS: use pill-accent for podiums, pill-neutral for other finals -->
-        <section class="section sec-highlights">
+        <section class="section sec-highlights" data-reveal>
           <div class="section-head">
             <span class="section-bar"></span>
             <h2 class="section-title">Recent Competitive Highlights — WSDC Jack &amp; Jill</h2>
@@ -1521,21 +1583,21 @@
               </tr>
             </thead>
             <tbody>
-              <tr>
+              <tr data-reveal-child style="--stagger: 0ms">
                 <td class="td-date">Dec 2026</td>
                 <td class="td-event">Santa Swing</td>
                 <td class="td-loc">Kraków, Poland</td>
                 <td class="td-muted">Advanced J&amp;J</td>
                 <td class="col-right"><span class="pill pill-neutral">4th Place</span></td>
               </tr>
-              <tr>
+              <tr data-reveal-child style="--stagger: 60ms">
                 <td class="td-date">Oct 2026</td>
                 <td class="td-event">Norwegian Open WCS</td>
                 <td class="td-loc">Hamar, Norway</td>
                 <td class="td-muted">Advanced J&amp;J</td>
                 <td class="col-right"><span class="pill pill-accent">2nd Place</span></td>
               </tr>
-              <tr>
+              <tr data-reveal-child style="--stagger: 120ms">
                 <td class="td-date">Aug 2026</td>
                 <td class="td-event">Westie Joy</td>
                 <td class="td-loc">Bucharest, Romania</td>
@@ -1547,22 +1609,22 @@
         </section>
 
         <!-- TEACHING, DANCE & TECH -->
-        <section class="section sec-background">
+        <section class="section sec-background" data-reveal>
           <div class="section-head">
             <span class="section-bar"></span>
             <h2 class="section-title">Teaching, Dance &amp; Tech Background</h2>
           </div>
           <ul class="clean-list">
-            <li><strong>Swing Spot Dance Studio (Kraków, Poland):</strong> Weekly classes, workshops, and private coaching, focused on breaking down movement mechanics into clear fundamentals using visual analogies.</li>
-            <li><strong>Dance Background (11 Years WCS):</strong> Competing as a Leader in WCS; earlier ballroom classes and exploration of other partner dances — mostly Zouk and Lindy Hop, along with Bachata and Kizomba.</li>
-            <li><strong>Dance Tech &amp; Side Projects:</strong> Software engineer building tools for the WCS community — including apps for video analysis, rhythm &amp; musicality practice, and custom scoring/calibration for shadow judging.</li>
+            <li data-reveal-child style="--stagger: 0ms"><strong>Swing Spot Dance Studio (Kraków, Poland):</strong> Weekly classes, workshops, and private coaching, focused on breaking down movement mechanics into clear fundamentals using visual analogies.</li>
+            <li data-reveal-child style="--stagger: 60ms"><strong>Dance Background (11 Years WCS):</strong> Competing as a Leader in WCS; earlier ballroom classes and exploration of other partner dances — mostly Zouk and Lindy Hop, along with Bachata and Kizomba.</li>
+            <li data-reveal-child style="--stagger: 120ms"><strong>Dance Tech &amp; Side Projects:</strong> Software engineer building tools for the WCS community — including apps for video analysis, rhythm &amp; musicality practice, and custom scoring/calibration for shadow judging.</li>
           </ul>
         </section>
 
       </div>
 
       <!-- FOOTER: update month/year when publishing revisions -->
-      <footer class="footer">
+      <footer class="footer" data-reveal>
         <span>Mateusz Zaborski</span>
         <span class="f-dot">•</span>
         <span>WSDC #17659</span>
@@ -1574,5 +1636,145 @@
 
     </main>
   </div>
+
+  <script>
+    (function () {
+      var root = document.documentElement;
+      if (!root.classList.contains('js-motion')) return;
+
+      var countersStarted = false;
+      var counterEls = Array.prototype.slice.call(document.querySelectorAll('[data-count-target]'));
+      var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+      var strip = document.querySelector('.stats-strip');
+
+      function setFinalCounters() {
+        countersStarted = true;
+        counterEls.forEach(function (el) {
+          var target = el.getAttribute('data-count-target');
+          var suffix = el.getAttribute('data-count-suffix') || '';
+          el.textContent = target + suffix;
+        });
+      }
+
+      function animateCounter(el, delayMs) {
+        var target = parseFloat(el.getAttribute('data-count-target'));
+        var suffix = el.getAttribute('data-count-suffix') || '';
+        var duration = 820;
+        el.textContent = '0' + suffix;
+
+        function begin() {
+          var start = performance.now();
+          function step(now) {
+            var elapsed = now - start;
+            var p = Math.min(elapsed / duration, 1);
+            var eased = p === 1 ? 1 : 1 - Math.pow(2, -10 * p);
+            var val = Math.round(target * eased);
+            el.textContent = (p === 1 ? target : val) + suffix;
+            if (p < 1) {
+              requestAnimationFrame(step);
+            }
+          }
+          requestAnimationFrame(step);
+        }
+
+        if (delayMs > 0) {
+          setTimeout(begin, delayMs);
+        } else {
+          begin();
+        }
+      }
+
+      function startCounters() {
+        if (countersStarted) return;
+        countersStarted = true;
+        counterEls.forEach(function (el, idx) {
+          animateCounter(el, idx * 60);
+        });
+      }
+
+      function revealAll() {
+        root.classList.add('js-ready');
+        revealEls.forEach(function (el) {
+          el.classList.add('is-revealed');
+        });
+        setFinalCounters();
+      }
+
+      // Hero entrance stagger on initial paint
+      function triggerHero() {
+        requestAnimationFrame(function () {
+          requestAnimationFrame(function () {
+            root.classList.add('js-ready');
+          });
+        });
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', triggerHero);
+      } else {
+        triggerHero();
+      }
+
+      // Scroll reveal observer (plays once)
+      var revealObserver = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('is-revealed');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+
+      revealEls.forEach(function (el) {
+        revealObserver.observe(el);
+      });
+
+      // Counter observer (plays once when metrics enter viewport)
+      if (strip) {
+        var counterObserver = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                startCounters();
+                counterObserver.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.15 }
+        );
+        counterObserver.observe(strip);
+      }
+
+      // Safety net: ensure bottom/visible elements never stay stuck at opacity: 0
+      function checkVisibilityFallback() {
+        var vh = window.innerHeight || document.documentElement.clientHeight;
+        var nearBottom = window.scrollY + vh >= document.documentElement.scrollHeight - 32;
+        revealEls.forEach(function (el) {
+          if (el.classList.contains('is-revealed')) return;
+          var rect = el.getBoundingClientRect();
+          if (nearBottom || rect.top <= vh - 10) {
+            el.classList.add('is-revealed');
+            revealObserver.unobserve(el);
+          }
+        });
+        if (!countersStarted && strip) {
+          var sRect = strip.getBoundingClientRect();
+          if (nearBottom || sRect.top <= vh - 10) {
+            startCounters();
+          }
+        }
+      }
+
+      window.addEventListener('scroll', checkVisibilityFallback, { passive: true });
+      window.addEventListener('resize', checkVisibilityFallback, { passive: true });
+      window.addEventListener('beforeprint', revealAll);
+      window.addEventListener('load', function () {
+        checkVisibilityFallback();
+      });
+    })();
+  </script>
 </body>
 </html>
