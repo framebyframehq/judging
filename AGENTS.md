@@ -4,7 +4,7 @@ Taneczna strona i portfolio Mateusza Zaborskiego (West Coast Swing). Dziś jest 
 
 - **Folder lokalny:** `framebyframe-webpage` (wcześniej `wcs-cv`). To jedyna kopia robocza, nie twórz drugiej.
 - **Repo:** `framebyframehq/judging` (publiczne, wcześniej `mpzaborski/wcs-cv`), gałąź `main`, GitHub Pages: https://framebyframehq.github.io/judging/
-- **Hub:** `framebyframehq/framebyframehq.github.io` (lokalnie `projects/framebyframe-hub`), https://framebyframehq.github.io/ linkuje do `/judging/`.
+- **Hub:** `framebyframehq/framebyframehq.github.io` (lokalnie podfolder `hub/`: osobne repo git z własnym commitem i pushem, ignorowane przez to repo), https://framebyframehq.github.io/ linkuje do `/judging/`.
 - Ścieżki w HTML są względne. Pełne adresy są tylko w tagach `canonical` i `og:*`. Zmiana nazwy repo zmieniłaby adres strony i linki do PDF, rób to tylko na wyraźną prośbę Mateusza.
 
 ## Praca na zmianę: Gemini (Antigravity) i Claude
