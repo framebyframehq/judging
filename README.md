@@ -27,6 +27,6 @@ Możesz kliknąć `index.html` bezpośrednio na GitHubie i użyć ikony ołówka
 
 ## Pliki w repo
 - `index.html` — jedyne źródło prawdy (layout, style, treść, przycisk *Download PDF* ukryty przy druku).
-- `headshot.jpg` — zdjęcie profilowe (640×800 px, 4:5).
+- `headshot-cutout.webp` — zdjęcie profilowe bez tła (1200×1500 px, 4:5).
 - `cv.pdf` — wygenerowany 1-stronicowy PDF A4 z klikalnymi linkami.
 - `render.py` — skrypt generujący i weryfikujący `cv.pdf` (sprawdza liczbę stron, brak overflow i obecność linków).

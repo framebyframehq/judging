@@ -3,3 +3,6 @@ __pycache__/
 .venv/
 Thumbs.db
 .DS_Store
+NOTES.local.md
+tools/raw/
+tools/out/

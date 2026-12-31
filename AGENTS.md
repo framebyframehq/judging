@@ -1,17 +1,62 @@
-# AGENTS.md — wcs-cv
+# AGENTS.md — framebyframe-webpage
 
-Publiczne, 1-stronicowe (A4) sędziowskie CV West Coast Swing Mateusza Zaborskiego publikowane przez GitHub Pages (`https://mpzaborski.github.io/wcs-cv/`).
+Taneczna strona i portfolio Mateusza Zaborskiego (West Coast Swing). Dziś jest to 1-stronicowe CV sędziowskie, robocza marka to **framebyframe** (rama w tańcu + analiza klatka po klatce).
 
-## Źródło prawdy i pliki
-- `index.html` — jedyne źródło treści i stylów (wariant **Vivid Cobalt `#2563EB`**). Używa wyłącznie względnej ścieżki `headshot.jpg`. Przycisk `.download-btn` jest widoczny tylko w `@media screen` i ukrywany w `@media print`.
-- `headshot.jpg` — portret w przykucu (640×800, 4:5, ciemne tło studyjne).
-- `cv.pdf` — gotowy artefakt A4 generowany z `index.html` przez `python render.py`.
-- `render.py` — renderuje `cv.pdf` przez Playwright + Chrome/Edge w trybie `media="print"`, weryfikuje dokładnie **1 stronę**, brak overflow (`pageScrollH <= pageClientH`) oraz obecność klikalnych linków `/URI`.
+- **Folder lokalny:** `framebyframe-webpage` (wcześniej `wcs-cv`). To jedyna kopia robocza, nie twórz drugiej.
+- **Repo:** `mpzaborski/wcs-cv` (publiczne, nazwa bez zmian), gałąź `main`, GitHub Pages: https://mpzaborski.github.io/wcs-cv/
+- Zmiana nazwy repo zmieniłaby adres strony i linki do PDF. Rób to tylko na wyraźną prośbę Mateusza.
 
-## Zasady bezpieczeństwa (repo publiczne!)
-- **Nigdy** nie umieszczaj tu prywatnych danych z repo `mateusz-cv` (adres domowy, numer telefonu, dane finansowe, klucze/tokeny).
-- Przed każdym commitem sprawdzaj `git status` i `git diff --cached` i dodawaj pliki jawnie (`git add index.html cv.pdf ...`, bez `git add -A`).
+## Praca na zmianę: Gemini (Antigravity) i Claude
+
+Nad projektem pracują na zmianę dwaj agenci. Traktuj pracę drugiego jak pracę kolegi z zespołu.
+
+**Start zmiany**
+1. Przeczytaj ten plik, a potem `NOTES.local.md` (lokalny dziennik: stan, decyzje, następne kroki).
+2. Uruchom `git fetch origin`, `git status -sb` i `git log --oneline -10`.
+3. Niezacommitowane pliki mogą być pracą drugiego agenta w toku. Nie usuwaj ich, nie cofaj ani nie nadpisuj bez sprawdzenia dziennika, a w razie wątpliwości zapytaj Mateusza.
+
+**W trakcie**
+- Rozwijaj istniejące rozwiązania zamiast pisać je od nowa. Jeśli coś trzeba zmienić, zapisz w dzienniku co i dlaczego, rzeczowo, bez oceniania autora.
+- Nie odwracaj decyzji Mateusza zapisanych w dzienniku.
+- Jeden agent naraz edytuje pliki.
+
+**Koniec zmiany**
+1. Zostaw działający stan po weryfikacji z sekcji niżej.
+2. Dopisz wpis na górze dziennika w `NOTES.local.md`: data, agent, co zrobione, co niedokończone, następny krok.
+3. Trwałe zasady i zmiany struktury dopisz do tego pliku w tym samym commicie.
+
+## Pliki
+- `index.html` — jedyne źródło treści, stylów i animacji (bez bibliotek). Akcent: Vivid Cobalt `#2563EB`.
+- `headshot-cutout.webp` — zdjęcie w hero i PDF: 1200×1500 (4:5), przezroczyste tło.
+- `headshot.jpg` — poprzednia wersja tego samego kadru z tłem, obecnie nieużywana.
+- `cv.pdf` — A4 generowane z `index.html` przez `python render.py`. Nie edytuj ręcznie.
+- `render.py` — render PDF (Playwright + Chrome/Edge) i kontrola: 1 strona, brak overflow, linki, wartości liczników.
+- `tools/prep-portrait.py` — usuwanie tła z portretów (autor: Gemini).
+- Tylko lokalnie, poza git: `NOTES.local.md`, `tools/raw/`, `tools/out/`, wszystkie `*.png`. Folder `logo-concepts/` jest na razie nieśledzony, bo logo nie jest wybrane.
+
+## Układ i ograniczenia
+- Trzy niezależne widoki: PDF/print (1 strona A4), mobile (`max-width: 640px`), desktop (`min-width: 768px`). Zmiana jednego nie może zepsuć pozostałych.
+- Tło hero na ekranie to dokładnie `#050809`. Zdjęcie nie może mieć widocznej krawędzi, a szwów nie maskujemy w CSS, tylko poprawiamy plik zdjęcia.
+- Animacje: w HTML zostają wartości docelowe (`24`, `12`, `11 yrs`) i `opacity: 1`. Stan początkowy nadaje wyłącznie klasa `.js-motion`. Print i `prefers-reduced-motion` pokazują od razu stan końcowy.
+- Zmiana liczb w statystykach wymaga aktualizacji asercji w `render.py`.
+- Treść strony jest po angielsku, z Mateuszem rozmawiamy po polsku.
+
+## Zdjęcia: usuwanie tła
+Uruchamiaj w Pythonie z ComfyUI (torch + CUDA, model `ZhengPeng7/BiRefNet-portrait` jest już w cache):
+
+```powershell
+& "$env:USERPROFILE\ComfyUI-Installs\ComfyUI\ComfyUI\.venv\Scripts\python.exe" tools\prep-portrait.py WEJSCIE.jpg --out-dir tools\out --name NAZWA
+```
+
+Zawsze obejrzyj `NAZWA_diagnostic.png` (podbita jasność na trzech tłach). Na jasnym tle krawędzie czarnych ubrań bywają nierówne; na ciemnym hero tego nie widać.
+
+## Bezpieczeństwo (repo publiczne!)
+- Nie publikuj adresu domowego, telefonu, danych finansowych, kluczy ani tokenów. Nie czytaj `.env` i plików z poświadczeniami.
+- Surowe zdjęcia z sesji zostają lokalnie.
+- Dodawaj pliki jawnie (`git add index.html cv.pdf ...`). Zakaz `git add -A` i `git push --force`. Przed commitem sprawdź `git diff --cached`.
+- Push na `main` to publikacja strony. Rób go, gdy Mateusz o to poprosi.
 
 ## Weryfikacja przed pushem
-1. `python render.py` (musi zwrócić `Rendered pages: 1`, `Missing URIs: []`, brak overflow).
-2. Wizualnie sprawdź wyeksportowany PNG podglądu (ukryty przycisk *Download PDF*, ostre zdjęcie, równy margines stopki).
+1. `python render.py` musi dać `Rendered pages: 1`, `Missing URIs: []` i brak overflow.
+2. Obejrzyj zrzuty: mobile 390×844, desktop 1440×900 lub 1920×1080 oraz PDF. Sprawdź zdjęcie, przycisk *Download PDF* i brak poziomego przewijania.
+3. Po pushu odczekaj około minuty i sprawdź stronę online.
