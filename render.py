@@ -3,15 +3,14 @@ from __future__ import annotations
 
 import os
 import subprocess
+import tempfile
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 BASE_DIR = Path(__file__).resolve().parent
 HTML_PATH = BASE_DIR / "index.html"
 PDF_PATH = BASE_DIR / "cv.pdf"
-VERIFY_DIR = Path(
-    r"C:\Users\mpzab\.gemini\antigravity\brain\e2695564-bd1f-441a-a8e3-8fc88dd08d0d\scratch\wcs_cv_verify"
-)
+VERIFY_DIR = Path(tempfile.gettempdir()) / "wcs_cv_verify"
 
 PDFTOPPM_CANDIDATES = [
     r"C:\Program Files\MiKTeX\miktex\bin\x64\pdftoppm.exe",
