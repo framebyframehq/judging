@@ -1,8 +1,8 @@
-# AGENTS.md — framebyframe-webpage
+# AGENTS.md — framebyframe
 
 Taneczna strona i portfolio Mateusza Zaborskiego (West Coast Swing). Dziś jest to 1-stronicowe CV sędziowskie, robocza marka to **framebyframe** (rama w tańcu + analiza klatka po klatce).
 
-- **Folder lokalny:** `framebyframe-webpage` (wcześniej `wcs-cv`). To jedyna kopia robocza, nie twórz drugiej.
+- **Folder lokalny:** `framebyframe` (wcześniej `framebyframe-webpage`, a jeszcze wcześniej `wcs-cv`). To jedyna kopia robocza, nie twórz drugiej.
 - **Repo:** `framebyframehq/judging` (publiczne, wcześniej `mpzaborski/wcs-cv`), gałąź `main`, GitHub Pages: https://framebyframehq.github.io/judging/
 - **Hub:** `framebyframehq/framebyframehq.github.io` (lokalnie podfolder `hub/`: osobne repo git z własnym commitem i pushem, ignorowane przez to repo), https://framebyframehq.github.io/ linkuje do `/judging/`.
 - Ścieżki w HTML są względne. Pełne adresy są tylko w tagach `canonical` i `og:*`. Zmiana nazwy repo zmieniłaby adres strony i linki do PDF, rób to tylko na wyraźną prośbę Mateusza.
@@ -29,6 +29,7 @@ Nad projektem pracują na zmianę dwaj agenci. Traktuj pracę drugiego jak prac�
 ## Pliki
 - `index.html` — jedyne źródło treści, stylów i animacji (bez bibliotek). Akcent: Vivid Cobalt `#2563EB`.
 - `logo.svg` — znak framebyframe (01H Stretch): `currentColor` + `--logo-accent`. Ta sama geometria jest w `<symbol id="fbf-mark">` w `index.html`, więc zmieniaj oba. Na stronie tylko przy eyebrow i w stopce; nazwisko zostaje głównym punktem.
+- `design/logo/framebyframe.vectorcraft` — źródło znaku 01H w VectorCraft.
 - `favicon.svg`, `favicon.ico` — uproszczony znak bez narożników, czytelny w 16 px.
 - `headshot-cutout.webp` — zdjęcie w hero i PDF: 1200×1500 (4:5), przezroczyste tło.
 - `headshot.jpg` — poprzednia wersja tego samego kadru z tłem, obecnie nieużywana.
@@ -36,7 +37,7 @@ Nad projektem pracują na zmianę dwaj agenci. Traktuj pracę drugiego jak prac�
 - `cv.pdf` — A4 generowane z `index.html` przez `python render.py`. Nie edytuj ręcznie.
 - `render.py` — render PDF (Playwright + Chrome/Edge) i kontrola: 1 strona, brak overflow, linki, wartości liczników.
 - `tools/prep-portrait.py` — usuwanie tła z portretów (autor: Gemini).
-- Tylko lokalnie, poza git: `NOTES.local.md`, `tools/raw/`, `tools/out/`, wszystkie `*.png`. Folder `logo-concepts/` (szkice) zostaje nieśledzony.
+- Tylko lokalnie, poza git: `NOTES.local.md`, `tools/raw/`, `tools/out/`, wszystkie `*.png`. Szkice logo leżą w `design/logo/archive/` (nieśledzone).
 
 ## Układ i ograniczenia
 - Trzy niezależne widoki: PDF/print (1 strona A4), mobile (`max-width: 640px`), desktop (`min-width: 768px`). Zmiana jednego nie może zepsuć pozostałych.

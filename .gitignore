@@ -8,3 +8,5 @@ tools/raw/
 tools/out/
 # osobne repo (framebyframehq.github.io), nie należy do tego
 hub/
+# szkice logo, tylko lokalnie
+design/logo/archive/
