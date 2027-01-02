@@ -189,9 +189,17 @@
     object-position: center center;
     background: #050809;
     border-radius: 12px;
-    border: 2px solid var(--accent);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
     display: block;
+  }
+
+  /* Framed portrait only for the PDF and the tablet layout. Do not move this into the base
+     rule and cancel it with `border: none`: dark mode extensions (Dark Reader) re-apply the
+     coloured border on top of the cancel and draw a blue box around the hero photo. */
+  @media print, screen and (min-width: 641px) and (max-width: 767.98px) {
+    .photo {
+      border: 2px solid var(--accent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
   }
 
   .hero-info {
